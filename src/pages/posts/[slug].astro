@@ -1,0 +1,13 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getLiveEntry, render } from "astro:content";
+const { slug } = Astro.params;
+const { entry: post } = await getLiveEntry("posts", {
+  slug,
+});
+const { Content } = await render(post);
+---
+
+<BaseLayout>
+  <Content />
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import { SITE_TITLE } from "@/lib/consts";
+import { Button } from "./ui/button";
+import { ThemeSwitcher } from "./react/theme-switch";
+import NavLink from "./NavLink.astro";
+const { theme } = Astro.props;
+
+const navLinks = [{ href: "/", label: "Home", icon: "tabler:home" }];
+---
+
+<header class="border-b">
+  <nav class="container mx-auto flex items-center py-4">
+    <Button className="text-lg" variant={"link"}
+      ><a href="/">{SITE_TITLE}</a></Button
+    >
+
+    <ul class="ml-auto inline-flex gap-2" transition:name="nav-bar">
+      {navLinks.map((link) => <NavLink {...link} />)}
+    </ul>
+    <div class="ml-auto">
+      <ThemeSwitcher client:load transition:persist active={theme} />
+    </div>
+  </nav>
+</header>

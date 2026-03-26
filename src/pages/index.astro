@@ -1,0 +1,23 @@
+---
+import { Item, ItemContent, ItemTitle } from "@/components/ui/item";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE_DESCRIPTION } from "@/lib/consts";
+import { getTitle } from "@/lib/utils";
+import { getLiveCollection } from "astro:content";
+const { entries: posts } = await getLiveCollection("posts");
+---
+
+<BaseLayout title={getTitle("Welcome")} description={SITE_DESCRIPTION}>
+  <p>Hello</p>
+  {
+    posts!.map((post) => (
+      <a href={`/posts/${post.id}`}>
+        <Item variant={"outline"}>
+          <ItemContent>
+            <ItemTitle>{post.data.slug}</ItemTitle>
+          </ItemContent>
+        </Item>
+      </a>
+    ))
+  }
+</BaseLayout>
